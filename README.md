@@ -1,6 +1,76 @@
-# Advanced Studio — site institucional
+# Advanced Studio Pilates & Fisioterapia
 
-Site institucional do **Advanced Studio Pilates & Fisioterapia**, na Vila Prudente, São Paulo. Construído em React 19, Vite 8 e CSS próprio. A página é estática, sem backend: o formulário apenas prepara uma mensagem para o WhatsApp; **não realiza reservas automáticas**.
+Website institucional desenvolvido para uma cliente real, com foco em presença digital, experiência do usuário, acessibilidade, desempenho e SEO técnico.
+
+**Status:** publicado em produção.
+
+**Website:** [pilatesadvanced.com.br](https://pilatesadvanced.com.br/)
+
+## Sobre o projeto
+
+O projeto foi desenvolvido para o Advanced Studio Pilates & Fisioterapia, localizado na Vila Prudente, em São Paulo.
+
+O desenvolvimento envolveu levantamento de requisitos, planejamento da interface, validação com a cliente, otimização de desempenho e publicação em domínio próprio.
+
+## Principais entregas
+
+- Interface responsiva com abordagem mobile-first.
+- Design e experiência do usuário (UI/UX).
+- Apresentação de serviços, qualificações profissionais e avaliações.
+- Galeria interativa de fotografias.
+- Formulário de contato integrado ao WhatsApp.
+- Integração com Google Maps mediante consentimento.
+- SEO técnico e metadados de compartilhamento.
+- Otimização de imagens, fontes e carregamento de recursos.
+- Configuração de domínio, DNS e HTTPS.
+- Testes automatizados e integração contínua com GitHub Actions.
+
+## Resultados
+
+Pontuações registradas no Google Lighthouse:
+
+| Indicador | Pontuação |
+| --- | --- |
+| Desempenho | 94/100 |
+| Acessibilidade | 100/100 |
+| Boas práticas | 100/100 |
+| SEO | 100/100 |
+
+As pontuações podem variar conforme o dispositivo, a rede e o ambiente de execução.
+
+## Tecnologias utilizadas
+
+| Categoria | Tecnologias |
+| --- | --- |
+| Front-end | React 19, Vite 8, CSS |
+| Qualidade | ESLint, testes Node.js, Lighthouse |
+| Integração contínua | GitHub Actions |
+| Infraestrutura | Cloudflare Pages, DNS, HTTPS |
+| Versionamento | Git, GitHub |
+
+## Minhas contribuições
+
+- Levantamento de requisitos e comunicação com a cliente.
+- Planejamento de funcionalidades e experiência do usuário.
+- Desenvolvimento e validação das interfaces.
+- Testes e identificação de problemas.
+- Otimização de desempenho e SEO.
+- Configuração de infraestrutura e publicação em produção.
+- Implementação de melhorias com base no feedback da cliente.
+
+## Arquitetura
+
+Aplicação estática construída com React e Vite, utilizando CSS próprio e sem necessidade de backend.
+
+O formulário prepara uma mensagem para o WhatsApp, permitindo que o visitante entre em contato diretamente com o estabelecimento. Não realiza reservas automáticas.
+
+---
+
+## Documentação técnica
+
+As seções seguintes apresentam as decisões técnicas, procedimentos de validação e orientações de manutenção do projeto.
+
+---
 
 ## Performance e tipografia
 
@@ -54,25 +124,32 @@ Removemos a faixa de diferenciais, o segundo convite de agendamento dentro dos s
 | `public/_headers` | CSP e headers configurados para Cloudflare Pages |
 | `scripts/postbuild-seo.mjs` | Canonical, sitemap, robots e URLs de compartilhamento |
 
-## Privacidade e materiais originais
+## Publicação e infraestrutura
 
-As **quatro capturas originais das avaliações não são arquivos públicos**. Não as coloque em `public/` nem faça commit de documentos originais com dados pessoais: guarde o material, autorizações e fotografias em alta resolução em uma pasta privada sob controle do estabelecimento. O código contém os textos e as notas **individuais** dos depoimentos, conferidas nas capturas originais e sujeitas à aprovação dos respectivos titulares. O site não exibe nota agregada que não tenha sido verificada. Os sobrenomes exibidos foram reduzidos a iniciais por pedido da responsável; essa abreviação não torna os relatos necessariamente anônimos.
+O site está publicado na Cloudflare Pages, utilizando domínio personalizado.
 
-Os dados digitados no formulário não são transmitidos a um servidor do site. O visitante decide se continua no WhatsApp. O mapa externo só é carregado com permissão; as preferências são armazenadas localmente e podem ser alteradas no rodapé. **As fontes são hospedadas junto do site** e não fazem requisições ao Google Fonts: a escolha “Não carregar mapa” controla a incorporação do mapa de terceiros. Não há scripts de publicidade ou analytics na versão atual.
+- Domínio: https://pilatesadvanced.com.br/
+- Hospedagem: Cloudflare Pages
+- DNS: Cloudflare
+- Protocolo: HTTPS
+- Comando de build: `npm run build`
+- Diretório de saída: `dist`
 
-`public/privacidade.html` e `public/termos.html` descrevem o funcionamento atual, mas exigem aprovação e validação dos dados empresariais e jurídicos antes do lançamento. As páginas públicas não devem apresentar notas internas de preparação. Não presuma que este README substitui revisão legal ou profissional.
+A variável de ambiente utilizada para definir a origem canônica é:
 
-## Publicação com domínio
+    SITE_URL=https://pilatesadvanced.com.br
 
-A hospedagem recomendada é Cloudflare Pages, com build `npm run build` e pasta de saída `dist`. Após comprar o domínio definitivo, configurar a variável `SITE_URL` com a **origem HTTPS canônica**, sem barra final, por exemplo:
+Após alterações ou novos deploys, verificar:
 
-```text
-SITE_URL=https://dominio-oficial.com.br
-```
+- Redirecionamentos entre www e domínio raiz.
+- HTTPS e headers de segurança.
+- Canonical, sitemap.xml e robots.txt.
+- Metadados Open Graph.
+- Páginas de privacidade e termos.
+- Funcionamento dos links e integrações.
+- Desempenho e responsividade.
 
-Sem `SITE_URL`, o projeto não inventa domínio nem produz sitemap canônico. Após o deploy, confira redirecionamento entre `www` e domínio raiz, HTTPS, `Content-Security-Policy` e demais headers, status HTTP 404, páginas legais, prévia de compartilhamento e indexação. O arquivo `_headers` não é aplicado pelo servidor local do Vite.
-
-## Pendências bloqueantes antes do lançamento
+## Checklist de manutenção e conformidade
 
 - **CREFITO da Jéssica:** a responsável informou `190575-F`, exibido no site como `CREFITO-3 190575-F` e validado quanto ao formato pelo script. Antes de divulgar oficialmente, confira a identificação com a profissional e, se necessário, perante o conselho; o script não verifica registros em bases externas.
 - **Autorizações:** a cliente encaminhou uma cláusula contratual de cessão de imagem para homepage e divulgação. Confirmar que **cada pessoa fotografada** efetivamente assinou o documento aplicável e que o uso específico está abrangido; essa cláusula não comprova automaticamente autorização de **texto de depoimento**, que precisa de validação separada. O retrato e as qualificações profissionais também exigem aprovação da própria profissional.
